@@ -1,11 +1,12 @@
 /** Push an LSL marker via the Electron main process. */
 
-export function emitCueMarker(slot, participantId) {
+export function emitMarker(event, context, extra = {}) {
   const payload = JSON.stringify({
-    participant_id: participantId,
-    pair_index: slot.pairIndex,
-    trial_type: slot.type,
-    slot_index: slot.slotIndex,
+    event,
+    participant_id: context.participantId,
+    pair_index: context.pairIndex,
+    slot_index: context.slotIndex,
+    ...extra,
   });
   window.pushMarker(payload);
 }
