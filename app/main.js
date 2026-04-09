@@ -1,11 +1,14 @@
-import { generateSeed, workingSet } from "../lib/seed-shuffle.js";
+import { buildSchedule } from "./scheduler.js";
 import { runTrial } from "./loop.js";
 import {
-  renderStartup, renderBreak, renderEnd,
-  renderBlank, renderFixation, renderCue, renderStudy, renderJol,
+  renderStartup, renderBreak, renderHalfway, renderEnd,
+  renderBlank, renderFixation, renderCue, renderStudy, renderJol, renderGrade,
 } from "./render.js";
-import { waitForKey } from "./input.js";
-import { initOutput, recordTrial } from "./data.js";
+import {
+  waitForKey, waitForKeys,
+  startBreakListener, stopBreakListener, isBreakRequested, clearBreakRequested,
+} from "./input.js";
+import { initOutput, recordTrial, recordBreak, finalizeOutput } from "./data.js";
 
 async function warmUp() {
   const dummyCard = { swahili: "WARMUP", english: "WARMUP" };
@@ -17,6 +20,7 @@ async function warmUp() {
     () => renderCue(dummyCard),
     () => renderStudy(dummyCard),
     () => renderJol(),
+    () => renderGrade(),
   ]) {
     el.style.visibility = "hidden";
     fn();
@@ -32,34 +36,63 @@ async function main() {
   const cfg = await fetch("../config.json").then((r) => r.json());
   const flashcards = await fetch("../flashcards.json").then((r) => r.json());
 
-  const seed = generateSeed();
-  const totalTrials = cfg.n_sets * cfg.set_size;
-  const indices = workingSet(flashcards.length, seed, totalTrials);
-  initOutput(seed);
-
-  // Startup
-  renderStartup(seed);
-  await waitForKey(" ");
-
-  // Warm up renderer before first real trial
-  await warmUp();
-
-  // Flat loop — breaks fall every set_size trials
-  for (let i = 0; i < totalTrials; i++) {
-    // Break between sets (not before the first)
-    if (i > 0 && i % cfg.set_size === 0) {
-      const completedSets = i / cfg.set_size;
-      renderBreak(completedSets, cfg.n_sets);
-      await waitForKey(" ");
-    }
-
-    const pairIndex = indices[i];
-    const set = Math.floor(i / cfg.set_size) + 1;
-    const rating = await runTrial(cfg, flashcards[pairIndex], pairIndex);
-    recordTrial(pairIndex, rating, set);
+  if (cfg.n_trials > flashcards.length) {
+    throw new Error(
+      `n_trials (${cfg.n_trials}) exceeds flashcard count (${flashcards.length})`
+    );
   }
 
-  // End
+  for (const key of [
+    "encoding_cue_duration_ms", "retrieval_cue_duration_ms", "study_duration_ms",
+    "reveal_duration_ms", "fixation_duration_ms", "iti_ms", "pre_jol_delay_ms",
+  ]) {
+    if (typeof cfg[key] !== "number" || cfg[key] <= 0) {
+      throw new Error(`config.${key} must be a positive number`);
+    }
+  }
+
+  const participantId = String(Math.floor(100000 + Math.random() * 900000));
+  const schedule = buildSchedule(cfg.n_trials, cfg.retrieval_lag);
+  initOutput(participantId, cfg.n_trials);
+
+  renderStartup(participantId);
+  await waitForKey(" ");
+
+  await warmUp();
+  startBreakListener();
+
+  const totalSlots = schedule.length;
+  let halfwayShown = false;
+
+  for (const slot of schedule) {
+    if (isBreakRequested()) {
+      clearBreakRequested();
+      const breakStart = performance.now();
+      renderBreak();
+      await waitForKey(" ");
+      recordBreak(slot.slotIndex, Math.round(performance.now() - breakStart));
+    }
+
+    if (slot.slotIndex >= totalSlots / 2 && !halfwayShown) {
+      halfwayShown = true;
+      renderHalfway();
+      const key = await waitForKeys([" ", "b", "B"]);
+      if (key === "b" || key === "B" || isBreakRequested()) {
+        clearBreakRequested();
+        const breakStart = performance.now();
+        renderBreak();
+        await waitForKey(" ");
+        recordBreak(slot.slotIndex, Math.round(performance.now() - breakStart));
+      }
+    }
+
+    const card = flashcards[slot.pairIndex];
+    const response = await runTrial(cfg, slot, card);
+    recordTrial(slot, response);
+  }
+
+  stopBreakListener();
+  finalizeOutput();
   renderEnd();
 }
 

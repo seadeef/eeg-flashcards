@@ -24,9 +24,11 @@ app.whenReady().then(() => {
   win.on("leave-full-screen", () => app.quit());
 });
 
-// Write output.json next to the app
 ipcMain.on("save-output", (_event, json) => {
-  fs.writeFileSync(path.join(__dirname, "output.json"), json, "utf-8");
+  const target = path.join(__dirname, "output.json");
+  const tmp = target + ".tmp";
+  fs.writeFileSync(tmp, json, "utf-8");
+  fs.renameSync(tmp, target);
 });
 
 // Push LSL marker

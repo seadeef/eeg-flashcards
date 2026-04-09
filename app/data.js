@@ -4,11 +4,41 @@
 
 let output = null;
 
-export function initOutput(seed) {
-  output = { seed, trials: [] };
+export function initOutput(participantId, nTrials) {
+  output = {
+    participant_id: participantId,
+    wordlist_version: "v1",
+    n_trials: nTrials,
+    session_start_iso: new Date().toISOString(),
+    session_end_iso: null,
+    trials: [],
+    breaks: [],
+  };
 }
 
-export function recordTrial(pairIndex, difficulty, set) {
-  output.trials.push({ set, pair_index: pairIndex, difficulty });
+export function recordTrial(slot, response) {
+  const entry = {
+    slot_index: slot.slotIndex,
+    trial_type: slot.type,
+    pair_index: slot.pairIndex,
+  };
+  if (slot.type === "encode") entry.jol = response;
+  else entry.grade = response;
+
+  output.trials.push(entry);
+  save();
+}
+
+export function recordBreak(afterSlot, durationMs) {
+  output.breaks.push({ after_slot: afterSlot, duration_ms: durationMs });
+  save();
+}
+
+export function finalizeOutput() {
+  output.session_end_iso = new Date().toISOString();
+  save();
+}
+
+function save() {
   window.saveOutput(JSON.stringify(output, null, 2));
 }

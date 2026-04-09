@@ -11,8 +11,22 @@ export function waitForKey(key) {
   });
 }
 
-/** Wait for a JOL response (keys 1-4 or button click). Resolves with the rating (1-4). */
-export function collectJol() {
+/** Wait for any of the specified keys. Resolves with the key that was pressed. */
+export function waitForKeys(keys) {
+  return new Promise((resolve) => {
+    function handler(e) {
+      if (keys.includes(e.key)) {
+        document.removeEventListener("keydown", handler);
+        resolve(e.key);
+      }
+    }
+    document.addEventListener("keydown", handler);
+  });
+}
+
+/** Shared rating collector for JOL and grade screens. */
+function collectRating(dataAttr) {
+  const datasetKey = dataAttr.replace("data-", "");
   return new Promise((resolve) => {
     function cleanup() {
       document.removeEventListener("keydown", keyHandler);
@@ -28,14 +42,55 @@ export function collectJol() {
     }
 
     function clickHandler(e) {
-      const btn = e.target.closest("[data-jol]");
+      const btn = e.target.closest(`[${dataAttr}]`);
       if (btn) {
         cleanup();
-        resolve(parseInt(btn.dataset.jol, 10));
+        resolve(parseInt(btn.dataset[datasetKey], 10));
       }
     }
 
     document.addEventListener("keydown", keyHandler);
     document.addEventListener("click", clickHandler);
   });
+}
+
+/** Wait for a JOL response (keys 1-4 or button click). Resolves with the rating (1-4). */
+export function collectJol() {
+  return collectRating("data-jol");
+}
+
+/** Wait for a grade response (keys 1-4 or button click). Resolves with the grade (1-4). */
+export function collectGrade() {
+  return collectRating("data-grade");
+}
+
+// --- Break listener (runs globally throughout the session) ---
+
+let breakRequested = false;
+let breakHandler = null;
+
+export function startBreakListener() {
+  breakRequested = false;
+  breakHandler = (e) => {
+    if (e.key === "b" || e.key === "B") {
+      breakRequested = true;
+    }
+  };
+  document.addEventListener("keydown", breakHandler);
+}
+
+export function stopBreakListener() {
+  if (breakHandler) {
+    document.removeEventListener("keydown", breakHandler);
+    breakHandler = null;
+  }
+  breakRequested = false;
+}
+
+export function isBreakRequested() {
+  return breakRequested;
+}
+
+export function clearBreakRequested() {
+  breakRequested = false;
 }

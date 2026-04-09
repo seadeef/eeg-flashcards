@@ -1,63 +1,78 @@
-import { renderBlank, renderFixation, renderCue, renderStudy, renderJol } from "./render.js";
+import {
+  renderBlank, renderFixation, renderCue, renderStudy,
+  renderJol, renderGrade,
+  showBreakHint, hideBreakHint,
+} from "./render.js";
 import { emitCueMarker } from "./markers.js";
-import { collectJol } from "./input.js";
+import { collectJol, collectGrade } from "./input.js";
 
 function delay(ms) {
   return new Promise((resolve) => {
     const start = performance.now();
     function tick() {
-      if (performance.now() - start >= ms) {
-        resolve();
-      } else {
-        requestAnimationFrame(tick);
-      }
+      if (performance.now() - start >= ms) resolve();
+      else requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  });
+}
+
+function doubleRaf() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
 }
 
 function hideCursor() { document.body.classList.add("hide-cursor"); }
 function showCursor() { document.body.classList.remove("hide-cursor"); }
 
+const encodingTemplate = (cfg) => [
+  { name: "iti",      ms: cfg.iti_ms,                   render: renderBlank },
+  { name: "fixation", ms: cfg.fixation_duration_ms,     render: renderFixation },
+  { name: "cue",      ms: cfg.encoding_cue_duration_ms, render: renderCue,   emitsMarker: true },
+  { name: "study",    ms: cfg.study_duration_ms,         render: renderStudy },
+  { name: "buffer",   ms: cfg.pre_jol_delay_ms,          render: renderBlank },
+  { name: "jol",      ms: null,                           render: renderJol,  awaitInput: collectJol },
+];
+
+const retrievalTemplate = (cfg) => [
+  { name: "iti",      ms: cfg.iti_ms,                      render: renderBlank },
+  { name: "fixation", ms: cfg.fixation_duration_ms,        render: renderFixation },
+  { name: "cue",      ms: cfg.retrieval_cue_duration_ms,   render: renderCue,   emitsMarker: true },
+  { name: "reveal",   ms: cfg.reveal_duration_ms,           render: renderStudy },
+  { name: "buffer",   ms: cfg.pre_jol_delay_ms,             render: renderBlank },
+  { name: "grade",    ms: null,                              render: renderGrade, awaitInput: collectGrade },
+];
+
 /**
- * Run a single trial for the given flashcard.
- * Returns the JOL rating (1-4).
+ * Run a single trial (encoding or retrieval) for the given slot and card.
+ * Returns the JOL rating (encode) or grade (retrieve).
  */
-export async function runTrial(cfg, card, pairIndex) {
+export async function runTrial(cfg, slot, card) {
+  const template = slot.type === "encode"
+    ? encodingTemplate(cfg)
+    : retrievalTemplate(cfg);
+
   hideCursor();
+  showBreakHint();
+  let input = null;
 
-  // ITI
-  renderBlank();
-  await delay(cfg.iti_ms);
+  for (const phase of template) {
+    phase.render(card);
 
-  // Fixation
-  renderFixation();
-  await delay(cfg.fixation_duration_ms);
+    if (phase.emitsMarker) {
+      await doubleRaf();
+      emitCueMarker(slot);
+    }
 
-  // Cue — render first, then emit marker after paint via double-rAF
-  renderCue(card);
-  await new Promise((resolve) => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        emitCueMarker(pairIndex);
-        resolve();
-      });
-    });
-  });
-  await delay(cfg.cue_duration_ms);
+    if (phase.awaitInput) {
+      showCursor();
+      input = await phase.awaitInput();
+    } else {
+      await delay(phase.ms);
+    }
+  }
 
-  // Study
-  renderStudy(card);
-  await delay(cfg.study_duration_ms);
-
-  // Pre-JOL motor buffer
-  renderBlank();
-  await delay(cfg.pre_jol_delay_ms);
-
-  // JOL
-  showCursor();
-  renderJol();
-  const rating = await collectJol();
-
-  return rating;
+  hideBreakHint();
+  return input;
 }

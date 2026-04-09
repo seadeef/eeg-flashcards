@@ -40,7 +40,6 @@
       width: 100vw;
     }
 
-    /* Cursor hidden during trials, shown on interactive screens */
     body.hide-cursor { cursor: none; }
 
     .stimulus { font-size: 48px; }
@@ -51,7 +50,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 36px; /* ~1.5x line height at 48px */
+      gap: 36px;
     }
 
     .jol-buttons {
@@ -77,10 +76,21 @@
     }
 
     .spacer { height: 16px; }
+
+    .break-hint {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      font-size: 12px;
+      color: #555;
+      display: none;
+    }
+    body.show-break-hint .break-hint { display: block; }
   </style>
 </head>
 <body>
   <div id="screen"></div>
+  <div class="break-hint">press B for break</div>
   <script type="module" src="main.js"></script>
 </body>
 </html>

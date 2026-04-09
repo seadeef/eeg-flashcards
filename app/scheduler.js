@@ -1,6 +1,9 @@
 /**
  * Trial scheduler for interleaved encoding + retrieval design.
- * Each card is encoded once and retrieved once, with exactly `lag` trials between.
+ * Each card is encoded once and retrieved once, with exactly `lag` slots between.
+ *
+ * Constraint: nTrials must be divisible by lag. Within each residue class mod lag,
+ * the positions must alternate encode/retrieve, which requires an even count per class.
  */
 
 function fisherYatesShuffle(arr) {
@@ -20,6 +23,18 @@ function fisherYatesShuffle(arr) {
  * @returns {Array<{slotIndex: number, type: string, pairIndex: number}>}
  */
 export function buildSchedule(nTrials, lag) {
+  if (lag <= 0 || nTrials <= 0) {
+    throw new Error(
+      `nTrials and lag must be positive (got nTrials=${nTrials}, lag=${lag})`
+    );
+  }
+  if (nTrials % lag !== 0) {
+    throw new Error(
+      `nTrials must be divisible by lag for exact-lag scheduling ` +
+      `(${nTrials} % ${lag} = ${nTrials % lag})`
+    );
+  }
+
   const encodingOrder = fisherYatesShuffle(
     Array.from({ length: nTrials }, (_, i) => i)
   );
@@ -32,7 +47,7 @@ export function buildSchedule(nTrials, lag) {
   while (encQueue.length > 0 || retQueue.length > 0) {
     const idx = slots.length;
 
-    if (retQueue.length > 0 && idx - encodeSlotOf.get(retQueue[0]) === lag) {
+    if (retQueue.length > 0 && idx - encodeSlotOf.get(retQueue[0]) >= lag) {
       const card = retQueue.shift();
       slots.push({ slotIndex: idx, type: "retrieve", pairIndex: card });
     } else if (encQueue.length > 0) {
@@ -41,8 +56,6 @@ export function buildSchedule(nTrials, lag) {
       encodeSlotOf.set(card, idx);
       retQueue.push(card);
     } else {
-      // Only retrieval left but lag not yet satisfied — should not happen
-      // if lag <= nTrials; force drain to avoid infinite loop
       const card = retQueue.shift();
       slots.push({ slotIndex: idx, type: "retrieve", pairIndex: card });
     }

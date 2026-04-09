@@ -39,22 +39,40 @@ export function renderJol() {
     </div>`;
 }
 
-export function renderStartup(seed) {
+export function renderGrade() {
+  screen().innerHTML = `
+    <span class="prompt">How did that go?</span>
+    <div class="jol-buttons">
+      <button class="jol-btn" data-grade="1">1 — couldn't recall</button>
+      <button class="jol-btn" data-grade="2">2 — recalled with difficulty</button>
+      <button class="jol-btn" data-grade="3">3 — recalled</button>
+      <button class="jol-btn" data-grade="4">4 — recalled easily</button>
+    </div>`;
+}
+
+export function renderStartup(participantId) {
   screen().innerHTML = `
     <span class="stimulus">Ready.</span>
     <div class="spacer"></div>
-    <span class="seed">Seed: ${seed}</span>
+    <span class="seed">Participant: ${participantId}</span>
     <div class="spacer"></div>
     <span class="prompt">Press space to begin.</span>`;
 }
 
-export function renderBreak(completedSets, totalSets) {
+export function renderBreak() {
   screen().innerHTML = `
     <span class="stimulus">Break.</span>
     <div class="spacer"></div>
-    <span class="prompt">You've completed ${completedSets} of ${totalSets} sets.</span>
+    <span class="prompt">Press space to continue when ready.</span>`;
+}
+
+export function renderHalfway() {
+  screen().innerHTML = `
+    <span class="stimulus">You're halfway through.</span>
     <div class="spacer"></div>
-    <span class="prompt">The experimenter will check your headset. Press space when ready to continue.</span>`;
+    <span class="prompt">Take a break if you need one.</span>
+    <div class="spacer"></div>
+    <span class="prompt">Press space to continue or B to break.</span>`;
 }
 
 export function renderEnd() {
@@ -62,4 +80,12 @@ export function renderEnd() {
     <span class="stimulus">Done. Thank you.</span>
     <div class="spacer"></div>
     <span class="prompt">Please notify the experimenter.</span>`;
+}
+
+export function showBreakHint() {
+  document.body.classList.add("show-break-hint");
+}
+
+export function hideBreakHint() {
+  document.body.classList.remove("show-break-hint");
 }

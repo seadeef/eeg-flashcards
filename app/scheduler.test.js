@@ -1,13 +1,13 @@
 import { buildSchedule } from "./scheduler.js";
 import { strict as assert } from "node:assert";
 
-// Run structural tests multiple times (shuffle is non-deterministic)
+// Run structural tests multiple times (shuffle is non-deterministic).
+// n must be divisible by lag for exact-lag scheduling.
 for (let run = 0; run < 50; run++) {
-  const n = 10;
+  const n = 9;
   const lag = 3;
   const slots = buildSchedule(n, lag);
 
-  // Total slots = 2 * n
   assert.strictEqual(slots.length, 2 * n, `run ${run}: expected ${2 * n} slots`);
 
   // First `lag` slots are all encode
@@ -50,14 +50,25 @@ for (let run = 0; run < 50; run++) {
   }
 }
 
-// Test with larger values
-const big = buildSchedule(100, 30);
-assert.strictEqual(big.length, 200);
+// Production-like parameters (150 / 30 = 5, divisible)
+const prod = buildSchedule(150, 30);
+assert.strictEqual(prod.length, 300);
 
-// Edge case: lag === nTrials
+// Edge case: lag === nTrials (all encodes then all retrieves)
 const edge = buildSchedule(5, 5);
 assert.strictEqual(edge.length, 10);
 for (let i = 0; i < 5; i++) assert.strictEqual(edge[i].type, "encode");
 for (let i = 5; i < 10; i++) assert.strictEqual(edge[i].type, "retrieve");
+
+// Divisibility guard: nTrials % lag !== 0 must throw
+assert.throws(
+  () => buildSchedule(10, 3),
+  /nTrials must be divisible by lag/
+);
+
+assert.throws(
+  () => buildSchedule(100, 30),
+  /nTrials must be divisible by lag/
+);
 
 console.log("all scheduler tests passed");
