@@ -1,5 +1,5 @@
 /**
- * Accumulates trial data and persists to output.json via Electron IPC.
+ * Accumulates trial data and persists to outputs/<participant_id>.json via Electron IPC.
  */
 
 let output = null;

@@ -1,7 +1,6 @@
 import {
   renderBlank, renderFixation, renderCue, renderStudy,
   renderJol, renderGrade,
-  showBreakHint, hideBreakHint,
 } from "./render.js";
 import { emitCueMarker } from "./markers.js";
 import { collectJol, collectGrade } from "./input.js";
@@ -54,7 +53,6 @@ export async function runTrial(cfg, slot, card, participantId) {
     : retrievalTemplate(cfg);
 
   hideCursor();
-  showBreakHint();
   let input = null;
 
   for (const phase of template) {
@@ -73,6 +71,5 @@ export async function runTrial(cfg, slot, card, participantId) {
     }
   }
 
-  hideBreakHint();
   return input;
 }

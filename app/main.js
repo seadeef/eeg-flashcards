@@ -1,11 +1,11 @@
 import { buildSchedule } from "./scheduler.js";
 import { runTrial } from "./loop.js";
 import {
-  renderStartup, renderBreak, renderHalfway, renderEnd,
+  renderStartup, renderBreak, renderEnd,
   renderBlank, renderFixation, renderCue, renderStudy, renderJol, renderGrade,
 } from "./render.js";
 import {
-  waitForKey, waitForKeys,
+  waitForKey,
   startBreakListener, stopBreakListener, isBreakRequested, clearBreakRequested,
 } from "./input.js";
 import { initOutput, recordTrial, recordBreak, finalizeOutput } from "./data.js";
@@ -61,9 +61,6 @@ async function main() {
   await warmUp();
   startBreakListener();
 
-  const totalSlots = schedule.length;
-  let halfwayShown = false;
-
   for (const slot of schedule) {
     if (isBreakRequested()) {
       clearBreakRequested();
@@ -71,19 +68,6 @@ async function main() {
       renderBreak();
       await waitForKey(" ");
       recordBreak(slot.slotIndex, Math.round(performance.now() - breakStart));
-    }
-
-    if (slot.slotIndex >= totalSlots / 2 && !halfwayShown) {
-      halfwayShown = true;
-      renderHalfway();
-      const key = await waitForKeys([" ", "b", "B"]);
-      if (key === "b" || key === "B" || isBreakRequested()) {
-        clearBreakRequested();
-        const breakStart = performance.now();
-        renderBreak();
-        await waitForKey(" ");
-        recordBreak(slot.slotIndex, Math.round(performance.now() - breakStart));
-      }
     }
 
     const card = flashcards[slot.pairIndex];

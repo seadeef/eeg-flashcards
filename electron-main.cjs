@@ -24,8 +24,27 @@ app.whenReady().then(() => {
   win.on("leave-full-screen", () => app.quit());
 });
 
+function participantOutputPath(json) {
+  let id;
+  try {
+    id = JSON.parse(json).participant_id;
+  } catch {
+    throw new Error("save-output: invalid JSON");
+  }
+  if (id == null || id === "") {
+    throw new Error("save-output: missing participant_id");
+  }
+  const safe = String(id).replace(/[^a-zA-Z0-9_-]/g, "");
+  if (!safe) {
+    throw new Error("save-output: invalid participant_id");
+  }
+  const outDir = path.join(__dirname, "outputs");
+  fs.mkdirSync(outDir, { recursive: true });
+  return path.join(outDir, `${safe}.json`);
+}
+
 ipcMain.on("save-output", (_event, json) => {
-  const target = path.join(__dirname, "output.json");
+  const target = participantOutputPath(json);
   const tmp = target + ".tmp";
   fs.writeFileSync(tmp, json, "utf-8");
   fs.renameSync(tmp, target);

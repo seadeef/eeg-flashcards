@@ -56,7 +56,8 @@ export function renderStartup(participantId) {
     <div class="spacer"></div>
     <span class="seed">Participant: ${participantId}</span>
     <div class="spacer"></div>
-    <span class="prompt">Press space to begin.</span>`;
+    <span class="prompt">Press space to begin.</span>
+    <div class="startup-break-hint">press B for break</div>`;
 }
 
 export function renderBreak() {
@@ -66,15 +67,6 @@ export function renderBreak() {
     <span class="prompt">Press space to continue when ready.</span>`;
 }
 
-export function renderHalfway() {
-  screen().innerHTML = `
-    <span class="stimulus">You're halfway through.</span>
-    <div class="spacer"></div>
-    <span class="prompt">Take a break if you need one.</span>
-    <div class="spacer"></div>
-    <span class="prompt">Press space to continue or B to break.</span>`;
-}
-
 export function renderEnd() {
   screen().innerHTML = `
     <span class="stimulus">Done. Thank you.</span>
@@ -82,10 +74,3 @@ export function renderEnd() {
     <span class="prompt">Please notify the experimenter.</span>`;
 }
 
-export function showBreakHint() {
-  document.body.classList.add("show-break-hint");
-}
-
-export function hideBreakHint() {
-  document.body.classList.remove("show-break-hint");
-}
