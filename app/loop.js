@@ -48,7 +48,7 @@ const retrievalTemplate = (cfg) => [
  * Run a single trial (encoding or retrieval) for the given slot and card.
  * Returns the JOL rating (encode) or grade (retrieve).
  */
-export async function runTrial(cfg, slot, card) {
+export async function runTrial(cfg, slot, card, participantId) {
   const template = slot.type === "encode"
     ? encodingTemplate(cfg)
     : retrievalTemplate(cfg);
@@ -62,7 +62,7 @@ export async function runTrial(cfg, slot, card) {
 
     if (phase.emitsMarker) {
       await doubleRaf();
-      emitCueMarker(slot);
+      emitCueMarker(slot, participantId);
     }
 
     if (phase.awaitInput) {

@@ -87,7 +87,7 @@ async function main() {
     }
 
     const card = flashcards[slot.pairIndex];
-    const response = await runTrial(cfg, slot, card);
+    const response = await runTrial(cfg, slot, card, participantId);
     recordTrial(slot, response);
   }
 
