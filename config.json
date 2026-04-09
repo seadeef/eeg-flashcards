@@ -1,11 +1,11 @@
 {
   "encoding_cue_duration_ms": 1000,
-  "retrieval_cue_duration_ms": 4000,
-  "study_duration_ms": 5000,
-  "reveal_duration_ms": 1500,
-  "fixation_duration_ms": 1500,
-  "iti_ms": 1500,
-  "pre_jol_delay_ms": 500,
+  "retrieval_cue_duration_ms": 3000,
+  "study_duration_ms": 3000,
+  "reveal_duration_ms": 1000,
+  "fixation_duration_ms": 900,
+  "iti_ms": 700,
+  "pre_jol_delay_ms": 150,
   "lsl_stream_name": "CruxMarkers",
   "n_trials": 150,
   "retrieval_lag": 30

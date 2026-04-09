@@ -48,7 +48,6 @@ const encodingTemplate = (cfg) => [
     syncBeforeMarker: true,
     markerEvent: "encode_pair_onset",
   },
-  { key: "buffer", render: renderBlank, durationMs: cfg.pre_jol_delay_ms },
   {
     key: "encode_jol",
     render: renderJol,
@@ -83,7 +82,6 @@ const retrievalTemplate = (cfg) => [
     syncBeforeMarker: true,
     markerEvent: "retrieve_reveal_onset",
   },
-  { key: "buffer", render: renderBlank, durationMs: cfg.pre_jol_delay_ms },
   {
     key: "retrieve_grade",
     render: renderGrade,
