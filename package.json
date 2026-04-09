@@ -1,0 +1,20 @@
+{
+  "name": "crux_flashcards",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node lib/seed-shuffle.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "electron": "^41.2.0"
+  },
+  "dependencies": {
+    "koffi": "^2.15.6"
+  }
+}

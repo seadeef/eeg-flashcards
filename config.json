@@ -1,0 +1,11 @@
+{
+  "cue_duration_ms": 1000,
+  "study_duration_ms": 5000,
+  "fixation_duration_ms": 1500,
+  "iti_ms": 1500,
+  "pre_jol_delay_ms": 500,
+  "test_response_timeout_ms": 10000,
+  "lsl_stream_name": "CruxMarkers",
+  "n_sets": 5,
+  "set_size": 40
+}
