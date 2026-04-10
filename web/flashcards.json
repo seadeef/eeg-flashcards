@@ -1,0 +1,650 @@
+[
+  {
+    "swahili": "mvua",
+    "english": "rain"
+  },
+  {
+    "swahili": "samaki",
+    "english": "fish"
+  },
+  {
+    "swahili": "mwezi",
+    "english": "moon"
+  },
+  {
+    "swahili": "nyota",
+    "english": "star"
+  },
+  {
+    "swahili": "mkono",
+    "english": "hand"
+  },
+  {
+    "swahili": "kitabu",
+    "english": "book"
+  },
+  {
+    "swahili": "mlango",
+    "english": "door"
+  },
+  {
+    "swahili": "damu",
+    "english": "blood"
+  },
+  {
+    "swahili": "kifua",
+    "english": "chest"
+  },
+  {
+    "swahili": "wingu",
+    "english": "cloud"
+  },
+  {
+    "swahili": "gauni",
+    "english": "dress"
+  },
+  {
+    "swahili": "sakafu",
+    "english": "floor"
+  },
+  {
+    "swahili": "tunda",
+    "english": "fruit"
+  },
+  {
+    "swahili": "nafaka",
+    "english": "grain"
+  },
+  {
+    "swahili": "nyasi",
+    "english": "grass"
+  },
+  {
+    "swahili": "moyo",
+    "english": "heart"
+  },
+  {
+    "swahili": "kisu",
+    "english": "knife"
+  },
+  {
+    "swahili": "mdomo",
+    "english": "mouth"
+  },
+  {
+    "swahili": "sahani",
+    "english": "plate"
+  },
+  {
+    "swahili": "kamba",
+    "english": "rope"
+  },
+  {
+    "swahili": "mbegu",
+    "english": "seed"
+  },
+  {
+    "swahili": "ngozi",
+    "english": "skin"
+  },
+  {
+    "swahili": "moshi",
+    "english": "smoke"
+  },
+  {
+    "swahili": "nyoka",
+    "english": "snake"
+  },
+  {
+    "swahili": "jiwe",
+    "english": "stone"
+  },
+  {
+    "swahili": "jino",
+    "english": "tooth"
+  },
+  {
+    "swahili": "bawa",
+    "english": "wing"
+  },
+  {
+    "swahili": "mshale",
+    "english": "arrow"
+  },
+  {
+    "swahili": "ndevu",
+    "english": "beard"
+  },
+  {
+    "swahili": "ndege",
+    "english": "bird"
+  },
+  {
+    "swahili": "mfupa",
+    "english": "bone"
+  },
+  {
+    "swahili": "bakuli",
+    "english": "bowl"
+  },
+  {
+    "swahili": "ubongo",
+    "english": "brain"
+  },
+  {
+    "swahili": "tofali",
+    "english": "brick"
+  },
+  {
+    "swahili": "ufagio",
+    "english": "broom"
+  },
+  {
+    "swahili": "shavu",
+    "english": "cheek"
+  },
+  {
+    "swahili": "pwani",
+    "english": "coast"
+  },
+  {
+    "swahili": "chanuo",
+    "english": "comb"
+  },
+  {
+    "swahili": "mahindi",
+    "english": "corn"
+  },
+  {
+    "swahili": "taji",
+    "english": "crown"
+  },
+  {
+    "swahili": "ngoma",
+    "english": "drum"
+  },
+  {
+    "swahili": "kiwiko",
+    "english": "elbow"
+  },
+  {
+    "swahili": "uzio",
+    "english": "fence"
+  },
+  {
+    "swahili": "shamba",
+    "english": "field"
+  },
+  {
+    "swahili": "unga",
+    "english": "flour"
+  },
+  {
+    "swahili": "mguu",
+    "english": "foot"
+  },
+  {
+    "swahili": "chura",
+    "english": "frog"
+  },
+  {
+    "swahili": "mbuzi",
+    "english": "goat"
+  },
+  {
+    "swahili": "kaburi",
+    "english": "grave"
+  },
+  {
+    "swahili": "nyundo",
+    "english": "hammer"
+  },
+  {
+    "swahili": "kilima",
+    "english": "hill"
+  },
+  {
+    "swahili": "shimo",
+    "english": "hole"
+  },
+  {
+    "swahili": "asali",
+    "english": "honey"
+  },
+  {
+    "swahili": "ndoano",
+    "english": "hook"
+  },
+  {
+    "swahili": "pembe",
+    "english": "horn"
+  },
+  {
+    "swahili": "farasi",
+    "english": "horse"
+  },
+  {
+    "swahili": "nyumba",
+    "english": "house"
+  },
+  {
+    "swahili": "chuma",
+    "english": "iron"
+  },
+  {
+    "swahili": "kisiwa",
+    "english": "island"
+  },
+  {
+    "swahili": "figo",
+    "english": "kidney"
+  },
+  {
+    "swahili": "goti",
+    "english": "knee"
+  },
+  {
+    "swahili": "ngazi",
+    "english": "ladder"
+  },
+  {
+    "swahili": "ziwa",
+    "english": "lake"
+  },
+  {
+    "swahili": "jani",
+    "english": "leaf"
+  },
+  {
+    "swahili": "mjusi",
+    "english": "lizard"
+  },
+  {
+    "swahili": "kufuli",
+    "english": "lock"
+  },
+  {
+    "swahili": "pafu",
+    "english": "lung"
+  },
+  {
+    "swahili": "msumari",
+    "english": "nail"
+  },
+  {
+    "swahili": "shingo",
+    "english": "neck"
+  },
+  {
+    "swahili": "kiota",
+    "english": "nest"
+  },
+  {
+    "swahili": "maziwa",
+    "english": "milk"
+  },
+  {
+    "swahili": "panya",
+    "english": "mouse"
+  },
+  {
+    "swahili": "tanuri",
+    "english": "oven"
+  },
+  {
+    "swahili": "mtende",
+    "english": "palm"
+  },
+  {
+    "swahili": "kiraka",
+    "english": "patch"
+  },
+  {
+    "swahili": "lulu",
+    "english": "pearl"
+  },
+  {
+    "swahili": "ganda",
+    "english": "peel"
+  },
+  {
+    "swahili": "nguzo",
+    "english": "pillar"
+  },
+  {
+    "swahili": "bomba",
+    "english": "pipe"
+  },
+  {
+    "swahili": "mmea",
+    "english": "plant"
+  },
+  {
+    "swahili": "dimbwi",
+    "english": "pond"
+  },
+  {
+    "swahili": "chungu",
+    "english": "pot"
+  },
+  {
+    "swahili": "mkoba",
+    "english": "pouch"
+  },
+  {
+    "swahili": "jela",
+    "english": "prison"
+  },
+  {
+    "swahili": "malkia",
+    "english": "queen"
+  },
+  {
+    "swahili": "sungura",
+    "english": "rabbit"
+  },
+  {
+    "swahili": "pete",
+    "english": "ring"
+  },
+  {
+    "swahili": "mwamba",
+    "english": "rock"
+  },
+  {
+    "swahili": "kutu",
+    "english": "rust"
+  },
+  {
+    "swahili": "gunia",
+    "english": "sack"
+  },
+  {
+    "swahili": "tanga",
+    "english": "sail"
+  },
+  {
+    "swahili": "rafu",
+    "english": "shelf"
+  },
+  {
+    "swahili": "fuvu",
+    "english": "skull"
+  },
+  {
+    "swahili": "mkuki",
+    "english": "spear"
+  },
+  {
+    "swahili": "kisiki",
+    "english": "stump"
+  },
+  {
+    "swahili": "bwawa",
+    "english": "pond"
+  },
+  {
+    "swahili": "upanga",
+    "english": "sword"
+  },
+  {
+    "swahili": "meza",
+    "english": "table"
+  },
+  {
+    "swahili": "kidole",
+    "english": "thumb"
+  },
+  {
+    "swahili": "mnara",
+    "english": "tower"
+  },
+  {
+    "swahili": "shina",
+    "english": "trunk"
+  },
+  {
+    "swahili": "kiuno",
+    "english": "waist"
+  },
+  {
+    "swahili": "ngano",
+    "english": "wheat"
+  },
+  {
+    "swahili": "mchawi",
+    "english": "witch"
+  },
+  {
+    "swahili": "korongo",
+    "english": "crane"
+  },
+  {
+    "swahili": "mkondo",
+    "english": "creek"
+  },
+  {
+    "swahili": "kilele",
+    "english": "crest"
+  },
+  {
+    "swahili": "nyigu",
+    "english": "wasp"
+  },
+  {
+    "swahili": "kifundo",
+    "english": "ankle"
+  },
+  {
+    "swahili": "wembe",
+    "english": "blade"
+  },
+  {
+    "swahili": "kidevu",
+    "english": "chin"
+  },
+  {
+    "swahili": "udongo",
+    "english": "clay"
+  },
+  {
+    "swahili": "ukanda",
+    "english": "cord"
+  },
+  {
+    "swahili": "mzinga",
+    "english": "hive"
+  },
+  {
+    "swahili": "fundo",
+    "english": "knot"
+  },
+  {
+    "swahili": "uvimbe",
+    "english": "lump"
+  },
+  {
+    "swahili": "ubao",
+    "english": "plank"
+  },
+  {
+    "swahili": "tuta",
+    "english": "ridge"
+  },
+  {
+    "swahili": "banda",
+    "english": "shed"
+  },
+  {
+    "swahili": "wayo",
+    "english": "sole"
+  },
+  {
+    "swahili": "mwiba",
+    "english": "thorn"
+  },
+  {
+    "swahili": "tawi",
+    "english": "twig"
+  },
+  {
+    "swahili": "kiwele",
+    "english": "udder"
+  },
+  {
+    "swahili": "pazia",
+    "english": "veil"
+  },
+  {
+    "swahili": "kisima",
+    "english": "well"
+  },
+  {
+    "swahili": "kiini",
+    "english": "core"
+  },
+  {
+    "swahili": "boriti",
+    "english": "beam"
+  },
+  {
+    "swahili": "kiti",
+    "english": "chair"
+  },
+  {
+    "swahili": "mchuzi",
+    "english": "sauce"
+  },
+  {
+    "swahili": "mkate",
+    "english": "bread"
+  },
+  {
+    "swahili": "kichaka",
+    "english": "bush"
+  },
+  {
+    "swahili": "rasi",
+    "english": "cape"
+  },
+  {
+    "swahili": "pango",
+    "english": "cave"
+  },
+  {
+    "swahili": "chaza",
+    "english": "clam"
+  },
+  {
+    "swahili": "bano",
+    "english": "clamp"
+  },
+  {
+    "swahili": "kucha",
+    "english": "claw"
+  },
+  {
+    "swahili": "joho",
+    "english": "cloak"
+  },
+  {
+    "swahili": "rungu",
+    "english": "club"
+  },
+  {
+    "swahili": "makaa",
+    "english": "coal"
+  },
+  {
+    "swahili": "zizi",
+    "english": "coop"
+  },
+  {
+    "swahili": "mazao",
+    "english": "crop"
+  },
+  {
+    "swahili": "gamba",
+    "english": "crust"
+  },
+  {
+    "swahili": "mtoto",
+    "english": "child"
+  },
+  {
+    "swahili": "jambia",
+    "english": "dagger"
+  },
+  {
+    "swahili": "umande",
+    "english": "dew"
+  },
+  {
+    "swahili": "kuba",
+    "english": "dome"
+  },
+  {
+    "swahili": "ngumi",
+    "english": "fist"
+  },
+  {
+    "swahili": "upande",
+    "english": "side"
+  },
+  {
+    "swahili": "nyama",
+    "english": "flesh"
+  },
+  {
+    "swahili": "filimbi",
+    "english": "flute"
+  },
+  {
+    "swahili": "povu",
+    "english": "foam"
+  },
+  {
+    "swahili": "kivuko",
+    "english": "ford"
+  },
+  {
+    "swahili": "uma",
+    "english": "fork"
+  },
+  {
+    "swahili": "ngome",
+    "english": "fort"
+  },
+  {
+    "swahili": "jeraha",
+    "english": "gash"
+  },
+  {
+    "swahili": "lango",
+    "english": "gate"
+  },
+  {
+    "swahili": "zabibu",
+    "english": "grape"
+  },
+  {
+    "swahili": "kinena",
+    "english": "groin"
+  },
+  {
+    "swahili": "katani",
+    "english": "hemp"
+  },
+  {
+    "swahili": "mpini",
+    "english": "hilt"
+  },
+  {
+    "swahili": "ukwato",
+    "english": "hoof"
+  },
+  {
+    "swahili": "nundu",
+    "english": "hump"
+  }
+]
