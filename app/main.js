@@ -12,7 +12,7 @@ import { initOutput, recordTrial, recordBreak, finalizeOutput } from "./data.js"
 import { emitMarker } from "./markers.js";
 
 const TRAINING_TRIALS = 6;
-const TRAINING_LAG = 2;
+const TRAINING_LAG = 3;
 
 async function warmUp() {
   const dummyCard = { swahili: "WARMUP", english: "WARMUP" };
