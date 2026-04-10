@@ -90,7 +90,7 @@ const retrievalTemplate = (cfg) => [
   },
 ];
 
-async function runPhase(phase, context) {
+async function runPhase(phase, context, options) {
   phase.render(context.card);
 
   if (phase.syncBeforeMarker) {
@@ -98,7 +98,7 @@ async function runPhase(phase, context) {
   }
 
   const onsetTs = performance.now();
-  if (phase.markerEvent) {
+  if (options.emitMarkers && phase.markerEvent) {
     emitMarker(phase.markerEvent, context, {
       phase_key: phase.key,
       timestamp_perf_ms: onsetTs,
@@ -110,7 +110,7 @@ async function runPhase(phase, context) {
     const response = await phase.collectInput();
     const responseTs = performance.now();
 
-    if (phase.responseEvent) {
+    if (options.emitMarkers && phase.responseEvent) {
       emitMarker(phase.responseEvent, context, {
         phase_key: phase.key,
         response,
@@ -130,7 +130,7 @@ async function runPhase(phase, context) {
  * Run a single trial (encoding or retrieval) for the given slot and card.
  * Returns the JOL rating (encode) or grade (retrieve).
  */
-export async function runTrial(cfg, slot, card, participantId) {
+export async function runTrial(cfg, slot, card, participantId, options = {}) {
   const template = slot.type === "encode"
     ? encodingTemplate(cfg)
     : retrievalTemplate(cfg);
@@ -140,12 +140,15 @@ export async function runTrial(cfg, slot, card, participantId) {
     pairIndex: slot.pairIndex,
     card,
   };
+  const runOptions = {
+    emitMarkers: options.emitMarkers ?? true,
+  };
 
   hideCursor();
   let input = null;
 
   for (const phase of template) {
-    const result = await runPhase(phase, context);
+    const result = await runPhase(phase, context, runOptions);
     if (result.response !== null) {
       input = result.response;
     }

@@ -11,6 +11,30 @@ export function waitForKey(key) {
   });
 }
 
+/** Wait for any of the specified keys. Resolves with the key that was pressed. */
+export function waitForKeys(keys) {
+  return new Promise((resolve) => {
+    function handler(e) {
+      if (keys.includes(e.key)) {
+        document.removeEventListener("keydown", handler);
+        resolve(e.key);
+      }
+    }
+    document.addEventListener("keydown", handler);
+  });
+}
+
+/** Wait for any key press. Resolves with the key that was pressed. */
+export function waitForAnyKey() {
+  return new Promise((resolve) => {
+    function handler(e) {
+      document.removeEventListener("keydown", handler);
+      resolve(e.key);
+    }
+    document.addEventListener("keydown", handler);
+  });
+}
+
 /** Shared rating collector for JOL and grade screens. */
 function collectRating(dataAttr) {
   const datasetKey = dataAttr.replace("data-", "");

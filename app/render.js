@@ -78,7 +78,7 @@ export function renderGrade() {
   screen().innerHTML = `
     <span class="prompt">How hard was it to recall?</span>
     <div class="rating-buttons">
-      <div class="rating-option" data-grade="1">
+      <div class="rating-option rating-option-failure" data-grade="1">
         <span class="rating-number">1</span>
         <span class="rating-label">No recall</span>
       </div>
@@ -106,7 +106,17 @@ export function renderStartup(participantId) {
     <div class="spacer"></div>
     <span class="prompt">Press space to begin.</span>
     <div class="spacer"></div>
+    <span class="prompt">Press T for a short training run.</span>
+    <div class="spacer"></div>
     <span class="prompt">Press B between trials to take a break.</span>`;
+}
+
+export function renderTrainingComplete() {
+  hideModeStrip();
+  screen().innerHTML = `
+    <span class="stimulus">Training complete.</span>
+    <div class="spacer"></div>
+    <span class="prompt">Press any key to return to the main start screen.</span>`;
 }
 
 export function renderBreak() {

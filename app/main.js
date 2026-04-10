@@ -1,15 +1,18 @@
 import { buildSchedule } from "./scheduler.js";
 import { runTrial } from "./loop.js";
 import {
-  renderStartup, renderBreak, renderEnd, showModeStrip,
+  renderStartup, renderTrainingComplete, renderBreak, renderEnd, showModeStrip,
   renderBlank, renderFixation, renderCue, renderStudy, renderJol, renderGrade,
 } from "./render.js";
 import {
-  waitForKey,
+  waitForKey, waitForKeys, waitForAnyKey,
   startBreakListener, stopBreakListener, isBreakRequested, clearBreakRequested,
 } from "./input.js";
 import { initOutput, recordTrial, recordBreak, finalizeOutput } from "./data.js";
 import { emitMarker } from "./markers.js";
+
+const TRAINING_TRIALS = 6;
+const TRAINING_LAG = 2;
 
 async function warmUp() {
   const dummyCard = { swahili: "WARMUP", english: "WARMUP" };
@@ -55,6 +58,97 @@ async function runBreak(slotIndex, participantId) {
   recordBreak(slotIndex, durationMs);
 }
 
+async function runSession(cfg, schedule, flashcards, participantId, options = {}) {
+  const {
+    emitMarkers = true,
+    persistOutput = true,
+    allowBreaks = true,
+  } = options;
+
+  if (persistOutput) {
+    initOutput(participantId, cfg.n_trials);
+  }
+
+  await warmUp();
+
+  if (allowBreaks) {
+    startBreakListener();
+  }
+
+  if (emitMarkers) {
+    emitMarker("session_start", { participantId }, {
+      timestamp_perf_ms: performance.now(),
+      n_trials: cfg.n_trials,
+      retrieval_lag: cfg.retrieval_lag,
+    });
+  }
+
+  let currentMode = null;
+
+  for (const slot of schedule) {
+    if (allowBreaks && isBreakRequested()) {
+      clearBreakRequested();
+      await runBreak(slot.slotIndex, participantId);
+      currentMode = null;
+    }
+
+    if (slot.type !== currentMode) {
+      showModeStrip(slot.type);
+      currentMode = slot.type;
+    }
+
+    const card = flashcards[slot.pairIndex];
+    const response = await runTrial(cfg, slot, card, participantId, {
+      emitMarkers,
+    });
+
+    if (persistOutput) {
+      recordTrial(slot, response);
+    }
+  }
+
+  if (allowBreaks) {
+    stopBreakListener();
+  }
+
+  if (emitMarkers) {
+    emitMarker("session_end", { participantId }, {
+      timestamp_perf_ms: performance.now(),
+      n_trials: cfg.n_trials,
+      retrieval_lag: cfg.retrieval_lag,
+    });
+  }
+
+  if (persistOutput) {
+    finalizeOutput();
+  }
+}
+
+async function runTraining(cfg, flashcards, participantId) {
+  if (flashcards.length < TRAINING_TRIALS) {
+    throw new Error(
+      `training requires at least ${TRAINING_TRIALS} flashcards (found ${flashcards.length})`
+    );
+  }
+
+  const trainingCfg = {
+    ...cfg,
+    n_trials: TRAINING_TRIALS,
+    retrieval_lag: TRAINING_LAG,
+  };
+  const trainingCards = flashcards.slice(0, TRAINING_TRIALS);
+  const schedule = buildSchedule(trainingCfg.n_trials, trainingCfg.retrieval_lag);
+
+  await runSession(trainingCfg, schedule, trainingCards, participantId, {
+    emitMarkers: false,
+    persistOutput: false,
+    allowBreaks: false,
+  });
+
+  renderTrainingComplete();
+  await waitForAnyKey();
+}
+
 async function main() {
   const cfg = await fetch("../config.json").then((r) => r.json());
   const flashcards = await fetch("../flashcards.json").then((r) => r.json());
@@ -76,45 +170,18 @@ async function main() {
 
   const participantId = String(Math.floor(100000 + Math.random() * 900000));
   const schedule = buildSchedule(cfg.n_trials, cfg.retrieval_lag);
-  initOutput(participantId, cfg.n_trials);
 
-  renderStartup(participantId);
-  await waitForKey(" ");
-
-  await warmUp();
-  startBreakListener();
-  emitMarker("session_start", { participantId }, {
-    timestamp_perf_ms: performance.now(),
-    n_trials: cfg.n_trials,
-    retrieval_lag: cfg.retrieval_lag,
-  });
-
-  let currentMode = null;
-
-  for (const slot of schedule) {
-    if (isBreakRequested()) {
-      clearBreakRequested();
-      await runBreak(slot.slotIndex, participantId);
-      currentMode = null;
+  while (true) {
+    renderStartup(participantId);
+    const key = await waitForKeys([" ", "t", "T"]);
+    if (key === "t" || key === "T") {
+      await runTraining(cfg, flashcards, participantId);
+      continue;
     }
-
-    if (slot.type !== currentMode) {
-      showModeStrip(slot.type);
-      currentMode = slot.type;
-    }
-
-    const card = flashcards[slot.pairIndex];
-    const response = await runTrial(cfg, slot, card, participantId);
-    recordTrial(slot, response);
+    break;
   }
 
-  stopBreakListener();
-  emitMarker("session_end", { participantId }, {
-    timestamp_perf_ms: performance.now(),
-    n_trials: cfg.n_trials,
-    retrieval_lag: cfg.retrieval_lag,
-  });
-  finalizeOutput();
+  await runSession(cfg, schedule, flashcards, participantId);
   renderEnd();
 }
 
