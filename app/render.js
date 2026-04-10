@@ -54,22 +54,46 @@ export function renderStudy(card) {
 export function renderJol() {
   screen().innerHTML = `
     <span class="prompt">How hard was that to learn?</span>
-    <div class="jol-buttons">
-      <button class="jol-btn" data-jol="1">1 — very easy</button>
-      <button class="jol-btn" data-jol="2">2 — somewhat easy</button>
-      <button class="jol-btn" data-jol="3">3 — somewhat hard</button>
-      <button class="jol-btn" data-jol="4">4 — very hard</button>
+    <div class="rating-buttons">
+      <div class="rating-option" data-jol="1">
+        <span class="rating-number">1</span>
+        <span class="rating-label">Very easy</span>
+      </div>
+      <div class="rating-option" data-jol="2">
+        <span class="rating-number">2</span>
+        <span class="rating-label">Somewhat easy</span>
+      </div>
+      <div class="rating-option" data-jol="3">
+        <span class="rating-number">3</span>
+        <span class="rating-label">Somewhat hard</span>
+      </div>
+      <div class="rating-option" data-jol="4">
+        <span class="rating-number">4</span>
+        <span class="rating-label">Very hard</span>
+      </div>
     </div>`;
 }
 
 export function renderGrade() {
   screen().innerHTML = `
     <span class="prompt">How hard was it to recall?</span>
-    <div class="jol-buttons">
-      <button class="jol-btn" data-grade="1">1 — couldn't recall</button>
-      <button class="jol-btn" data-grade="2">2 — recalled with difficulty</button>
-      <button class="jol-btn" data-grade="3">3 — recalled</button>
-      <button class="jol-btn" data-grade="4">4 — recalled easily</button>
+    <div class="rating-buttons">
+      <div class="rating-option" data-grade="1">
+        <span class="rating-number">1</span>
+        <span class="rating-label">No recall</span>
+      </div>
+      <div class="rating-option" data-grade="2">
+        <span class="rating-number">2</span>
+        <span class="rating-label">Difficult</span>
+      </div>
+      <div class="rating-option" data-grade="3">
+        <span class="rating-number">3</span>
+        <span class="rating-label">Recalled</span>
+      </div>
+      <div class="rating-option" data-grade="4">
+        <span class="rating-number">4</span>
+        <span class="rating-label">Easy recall</span>
+      </div>
     </div>`;
 }
 
@@ -81,7 +105,8 @@ export function renderStartup(participantId) {
     <span class="seed">Participant: ${participantId}</span>
     <div class="spacer"></div>
     <span class="prompt">Press space to begin.</span>
-    <div class="startup-hint">Press B between trials to take a break.</div>`;
+    <div class="spacer"></div>
+    <span class="prompt">Press B between trials to take a break.</span>`;
 }
 
 export function renderBreak() {

@@ -35,11 +35,19 @@
       --mode-accent: #78aec6;
       --mode-strip-bg: #163743;
       --mode-text-tint: #d9edf7;
+      --mode-button-bg: rgba(120, 174, 198, 0.09);
+      --mode-button-border: rgba(120, 174, 198, 0.28);
+      --mode-button-text: #e2f2f9;
+      --mode-number-bg: rgba(120, 174, 198, 0.18);
     }
     body[data-mode="retrieve"] {
       --mode-accent: #d7ab63;
       --mode-strip-bg: #4b3518;
       --mode-text-tint: #f4e4c7;
+      --mode-button-bg: rgba(215, 171, 99, 0.09);
+      --mode-button-border: rgba(215, 171, 99, 0.28);
+      --mode-button-text: #f8ead0;
+      --mode-number-bg: rgba(215, 171, 99, 0.18);
     }
 
     #screen {
@@ -102,37 +110,50 @@
       gap: 36px;
     }
 
-    .jol-buttons {
+    .rating-buttons {
       display: flex;
-      gap: 24px;
-      margin-top: 48px;
+      flex-direction: column;
+      gap: 14px;
+      width: min(460px, 78vw);
+      margin-top: 40px;
     }
 
-    .jol-btn {
-      background: #555;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 16px 28px;
+    .rating-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+      background: var(--mode-button-bg, rgba(255, 255, 255, 0.04));
+      color: var(--mode-button-text, #f2f2f2);
+      border: 1px solid var(--mode-button-border, rgba(255, 255, 255, 0.1));
+      border-radius: 14px;
+      padding: 14px 18px;
       font-size: 20px;
-      cursor: pointer;
       font-family: inherit;
+      text-align: center;
     }
 
-    .jol-btn:hover, .jol-btn:focus {
-      background: #777;
-      outline: none;
+    .rating-number {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--mode-number-bg, rgba(255, 255, 255, 0.08));
+      font-size: 17px;
+      font-weight: 700;
+      flex: 0 0 34px;
+    }
+
+    .rating-label {
+      font-size: 22px;
+      line-height: 1.2;
+      text-align: center;
     }
 
     .spacer { height: 16px; }
-
-    .startup-hint {
-      position: fixed;
-      bottom: 12px;
-      right: 16px;
-      font-size: 12px;
-      color: #555;
-    }
   </style>
 </head>
 <body>
