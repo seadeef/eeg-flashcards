@@ -8,6 +8,10 @@ const cfg = JSON.parse(
 );
 
 const lslOutlet = createMarkerOutlet(cfg.lsl_stream_name, "crux_markers");
+console.log("[LSL][main] marker outlet created", {
+  stream_name: cfg.lsl_stream_name,
+  source_id: "crux_markers",
+});
 
 app.whenReady().then(() => {
   const win = new BrowserWindow({
@@ -50,9 +54,15 @@ ipcMain.on("save-output", (_event, json) => {
   fs.renameSync(tmp, target);
 });
 
+ipcMain.on("app-log", (_event, entry) => {
+  console.log(`[${entry.channel}]`, entry.payload);
+});
+
 // Push LSL marker
 ipcMain.on("lsl-marker", (_event, marker) => {
+  console.log("[LSL][main] received marker for outlet", marker);
   lslOutlet.pushSample(marker);
+  console.log("[LSL][main] pushed marker to outlet");
 });
 
 app.on("window-all-closed", () => app.quit());

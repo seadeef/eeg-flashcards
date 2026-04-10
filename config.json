@@ -7,6 +7,6 @@
   "iti_ms": 700,
   "pre_jol_delay_ms": 150,
   "lsl_stream_name": "CruxMarkers",
-  "n_trials": 150,
-  "retrieval_lag": 30
+  "n_trials": 6,
+  "retrieval_lag": 3
 }

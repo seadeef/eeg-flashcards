@@ -51,7 +51,7 @@ export function collectGrade() {
   return collectRating("data-grade");
 }
 
-// --- Break listener (runs globally throughout the session) ---
+// --- B key: request pause between trials (see startup screen copy) ---
 
 let breakRequested = false;
 let breakHandler = null;
