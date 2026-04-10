@@ -23,7 +23,6 @@ function doubleRaf() {
 }
 
 function hideCursor() { document.body.classList.add("hide-cursor"); }
-function showCursor() { document.body.classList.remove("hide-cursor"); }
 
 const encodingTemplate = (cfg) => [
   { key: "iti", render: renderBlank, durationMs: cfg.iti_ms },
@@ -55,7 +54,6 @@ const encodingTemplate = (cfg) => [
     syncBeforeMarker: true,
     markerEvent: "encode_jol_onset",
     responseEvent: "encode_jol_response",
-    showCursor: true,
   },
 ];
 
@@ -89,7 +87,6 @@ const retrievalTemplate = (cfg) => [
     syncBeforeMarker: true,
     markerEvent: "retrieve_grade_onset",
     responseEvent: "retrieve_grade_response",
-    showCursor: true,
   },
 ];
 
@@ -109,17 +106,9 @@ async function runPhase(phase, context) {
   }
 
   if (phase.collectInput) {
-    if (phase.showCursor) {
-      showCursor();
-    }
-
     const responseStartTs = performance.now();
     const response = await phase.collectInput();
     const responseTs = performance.now();
-
-    if (phase.showCursor) {
-      hideCursor();
-    }
 
     if (phase.responseEvent) {
       emitMarker(phase.responseEvent, context, {
