@@ -1,7 +1,7 @@
 import { buildSchedule } from "./scheduler.js";
 import { runTrial } from "./loop.js";
 import {
-  renderStartup, renderModeTransition, renderBreak, renderEnd, showModeStrip,
+  renderStartup, renderBreak, renderEnd, showModeStrip,
   renderBlank, renderFixation, renderCue, renderStudy, renderJol, renderGrade,
 } from "./render.js";
 import {
@@ -10,10 +10,6 @@ import {
 } from "./input.js";
 import { initOutput, recordTrial, recordBreak, finalizeOutput } from "./data.js";
 import { emitMarker } from "./markers.js";
-
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 async function warmUp() {
   const dummyCard = { swahili: "WARMUP", english: "WARMUP" };
@@ -57,12 +53,6 @@ async function runBreak(slotIndex, participantId) {
   });
 
   recordBreak(slotIndex, durationMs);
-}
-
-async function transitionToMode(mode) {
-  renderModeTransition(mode);
-  await delay(1300);
-  showModeStrip(mode);
 }
 
 async function main() {
@@ -109,7 +99,7 @@ async function main() {
     }
 
     if (slot.type !== currentMode) {
-      await transitionToMode(slot.type);
+      showModeStrip(slot.type);
       currentMode = slot.type;
     }
 

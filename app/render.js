@@ -5,13 +5,9 @@ const modeLabel = () => document.getElementById("mode-label");
 const MODE_COPY = {
   encode: {
     label: "STUDY",
-    title: "Study block",
-    body: "Learn each word pair, then rate how hard it was to learn.",
   },
   retrieve: {
     label: "TEST",
-    title: "Test block",
-    body: "Try to recall the English word, then rate how difficult recall felt.",
   },
 };
 
@@ -86,17 +82,6 @@ export function renderStartup(participantId) {
     <div class="spacer"></div>
     <span class="prompt">Press space to begin.</span>
     <div class="startup-hint">Press B between trials to take a break.</div>`;
-}
-
-export function renderModeTransition(mode) {
-  const copy = MODE_COPY[mode];
-  showModeStrip(mode);
-  screen().innerHTML = `
-    <div class="mode-transition-card">
-      <div class="mode-transition-eyebrow">${copy.label}</div>
-      <div class="mode-transition-title">${copy.title}</div>
-      <div class="mode-transition-body">${copy.body}</div>
-    </div>`;
 }
 
 export function renderBreak() {

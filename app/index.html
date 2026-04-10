@@ -31,8 +31,16 @@
       user-select: none;
     }
 
-    body[data-mode="encode"] { --mode-accent: #6fa8c7; }
-    body[data-mode="retrieve"] { --mode-accent: #d3a357; }
+    body[data-mode="encode"] {
+      --mode-accent: #78aec6;
+      --mode-strip-bg: #163743;
+      --mode-text-tint: #d9edf7;
+    }
+    body[data-mode="retrieve"] {
+      --mode-accent: #d7ab63;
+      --mode-strip-bg: #4b3518;
+      --mode-text-tint: #f4e4c7;
+    }
 
     #screen {
       display: flex;
@@ -52,12 +60,12 @@
       display: flex;
       align-items: center;
       padding: 0 20px;
-      background: rgba(20, 20, 20, 0.92);
+      background: var(--mode-strip-bg, rgba(20, 20, 20, 0.92));
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       letter-spacing: 0.18em;
       font-size: 12px;
       font-weight: 700;
-      color: var(--mode-accent, #8a8a8a);
+      color: #f4f4f4;
       text-transform: uppercase;
     }
 
@@ -77,6 +85,15 @@
     .stimulus { font-size: 48px; }
     .prompt   { font-size: 24px; }
     .seed     { font-size: 24px; font-variant-numeric: tabular-nums; }
+
+    body[data-mode="encode"] .stimulus,
+    body[data-mode="encode"] .prompt,
+    body[data-mode="encode"] .seed,
+    body[data-mode="retrieve"] .stimulus,
+    body[data-mode="retrieve"] .prompt,
+    body[data-mode="retrieve"] .seed {
+      color: var(--mode-text-tint, #ddd);
+    }
 
     .study-pair {
       display: flex;
@@ -108,34 +125,6 @@
     }
 
     .spacer { height: 16px; }
-
-    .mode-transition-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      max-width: 720px;
-      text-align: center;
-    }
-
-    .mode-transition-eyebrow {
-      color: var(--mode-accent, #8a8a8a);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-
-    .mode-transition-title {
-      font-size: 46px;
-      font-weight: 700;
-    }
-
-    .mode-transition-body {
-      max-width: 620px;
-      font-size: 24px;
-      line-height: 1.4;
-      color: #c7c7c7;
-    }
 
     .startup-hint {
       position: fixed;

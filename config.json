@@ -1,6 +1,6 @@
 {
   "encoding_cue_duration_ms": 1000,
-  "retrieval_cue_duration_ms": 3000,
+  "retrieval_cue_duration_ms": 4250,
   "study_duration_ms": 3000,
   "reveal_duration_ms": 1000,
   "fixation_duration_ms": 900,
