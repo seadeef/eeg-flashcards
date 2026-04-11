@@ -21,6 +21,7 @@ export function recordTrial(slot, response) {
     slot_index: slot.slotIndex,
     trial_type: slot.type,
     pair_index: slot.pairIndex,
+    timestamp: new Date().toISOString(),
   };
   if (slot.type === "encode") entry.jol = response;
   else entry.grade = response;
@@ -30,7 +31,7 @@ export function recordTrial(slot, response) {
 }
 
 export function recordBreak(afterSlot, durationMs) {
-  output.breaks.push({ after_slot: afterSlot, duration_ms: durationMs });
+  output.breaks.push({ after_slot: afterSlot, duration_ms: durationMs, timestamp: new Date().toISOString() });
   save();
 }
 

@@ -28,6 +28,19 @@ app.whenReady().then(() => {
   win.on("leave-full-screen", () => app.quit());
 });
 
+let markerLog = null;
+
+function ensureMarkerLog(participantId) {
+  if (markerLog) return;
+  const outDir = path.join(__dirname, "outputs");
+  fs.mkdirSync(outDir, { recursive: true });
+  const safe = String(participantId).replace(/[^a-zA-Z0-9_-]/g, "");
+  markerLog = fs.createWriteStream(
+    path.join(outDir, `${safe}_markers.jsonl`),
+    { flags: "a" }
+  );
+}
+
 function participantOutputPath(json) {
   let id;
   try {
@@ -52,17 +65,27 @@ ipcMain.on("save-output", (_event, json) => {
   const tmp = target + ".tmp";
   fs.writeFileSync(tmp, json, "utf-8");
   fs.renameSync(tmp, target);
+
+  // Initialize marker log with participant ID from first save
+  try {
+    const parsed = JSON.parse(json);
+    if (parsed.participant_id) ensureMarkerLog(parsed.participant_id);
+  } catch {}
 });
 
 ipcMain.on("app-log", (_event, entry) => {
   console.log(`[${entry.channel}]`, entry.payload);
 });
 
-// Push LSL marker
+// Push LSL marker and log to file
 ipcMain.on("lsl-marker", (_event, marker) => {
+  const ts = new Date().toISOString();
   console.log("[LSL][main] received marker for outlet", marker);
   lslOutlet.pushSample(marker);
   console.log("[LSL][main] pushed marker to outlet");
+  if (markerLog) {
+    markerLog.write(JSON.stringify({ ts, marker: JSON.parse(marker) }) + "\n");
+  }
 });
 
 app.on("window-all-closed", () => app.quit());
