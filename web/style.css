@@ -143,6 +143,10 @@ body {
   color: #bbb;
 }
 
+.btn-skip[hidden] {
+  display: none;
+}
+
 /* --- test card --- */
 
 .answer-input {
