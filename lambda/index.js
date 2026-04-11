@@ -4,8 +4,10 @@ const s3 = new S3Client();
 const BUCKET = "crux-answers";
 
 export async function handler(event) {
-  const method = event.httpMethod;
-  const path = event.path;
+  const method = event.requestContext?.http?.method || event.httpMethod;
+  const rawPath = event.rawPath || event.path;
+  // Strip any prefix (e.g. /crux-datastore) to get the action
+  const path = "/" + rawPath.split("/").pop();
 
   try {
     if (method === "GET" && path === "/progress") return await getProgress(event);
