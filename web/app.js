@@ -111,10 +111,14 @@ function renderCard(card, index, total) {
     <input class="answer-input" type="text" id="answer-field" autocomplete="off" autofocus>
     <div class="button-row">
       <button class="btn" data-action="submit">Submit</button>
-      <button class="btn btn-skip" data-action="skip">Skip</button>
+      <button class="btn btn-skip" data-action="skip" hidden>Skip</button>
     </div>
   `;
   screen.querySelector("#answer-field").focus();
+  setTimeout(() => {
+    const skipBtn = screen.querySelector('[data-action="skip"]');
+    if (skipBtn) skipBtn.hidden = false;
+  }, 5000);
 }
 
 function renderDone() {
