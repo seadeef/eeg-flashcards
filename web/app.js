@@ -1,4 +1,4 @@
-const API_BASE = "";
+const API_BASE = "/api";
 const N_CARDS = 80;
 
 const screen = document.getElementById("screen");
