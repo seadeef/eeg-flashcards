@@ -222,16 +222,19 @@ function showInstructions(participantId) {
 }
 
 async function runTest(participantId, cards, startIndex) {
+  const pending = [];
+
   for (let i = startIndex; i < cards.length; i++) {
     const answer = await showCard(cards[i], i, cards.length);
 
-    await apiWithRetry("POST", "/answer", {
+    pending.push(apiWithRetry("POST", "/answer", {
       participant_id: participantId,
       pair_index: cards[i].pairIndex,
       answer,
-    });
+    }));
   }
 
+  await Promise.all(pending);
   renderDone();
 }
 
