@@ -16,11 +16,11 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  --accent: #d7ab63;
-  --accent-bg: rgba(215, 171, 99, 0.09);
-  --accent-border: rgba(215, 171, 99, 0.28);
-  --accent-text: #f8ead0;
-  --strip-bg: #4b3518;
+  --accent: #78aec6;
+  --accent-bg: rgba(120, 174, 198, 0.09);
+  --accent-border: rgba(120, 174, 198, 0.28);
+  --accent-text: #d9edf7;
+  --strip-bg: #163743;
 
   background: #222;
   color: #ddd;
@@ -98,16 +98,17 @@ body {
 }
 
 .instructions {
-  max-width: min(560px, 85vw);
+  max-width: 85vw;
   text-align: left;
   margin-bottom: 36px;
 }
 
 .instructions li {
-  font-size: 18px;
-  line-height: 1.6;
-  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 8px;
   color: #bbb;
+  white-space: nowrap;
 }
 
 /* --- buttons --- */
@@ -128,7 +129,7 @@ body {
 }
 
 .btn:hover {
-  background: rgba(215, 171, 99, 0.16);
+  background: rgba(120, 174, 198, 0.16);
 }
 
 .btn-skip {
