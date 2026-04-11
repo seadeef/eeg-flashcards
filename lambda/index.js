@@ -13,7 +13,6 @@ export async function handler(event) {
     if (method === "GET" && path === "/progress") return await getProgress(event);
     if (method === "POST" && path === "/start") return await startSession(event);
     if (method === "POST" && path === "/answer") return await recordAnswer(event);
-    if (method === "POST" && path === "/end") return await endSession(event);
 
     return respond(404, { error: "Not found" });
   } catch (err) {
@@ -35,7 +34,7 @@ async function startSession(event) {
     await s3.send(new HeadObjectCommand({ Bucket: BUCKET, Key: key }));
     return respond(409, { error: "Session already exists for this participant" });
   } catch (err) {
-    if (err.name !== "NotFound") throw err;
+    if (err.name !== "NotFound" && err.$metadata?.httpStatusCode !== 404) throw err;
   }
 
   const session = {
@@ -68,25 +67,11 @@ async function recordAnswer(event) {
     timestamp: new Date().toISOString(),
   });
 
-  await putSession(`${participant_id}.json`, session);
-  return respond(200, { status: "recorded", card_index: session.answers.length - 1 });
-}
-
-async function endSession(event) {
-  const { participant_id } = JSON.parse(event.body);
-
-  if (!participant_id) {
-    return respond(400, { error: "participant_id is required" });
-  }
-
-  const session = await getSession(participant_id);
-  if (!session) return respond(404, { error: "No session found for this participant" });
-  if (session.end_time) return respond(400, { error: "Session already ended" });
-
-  session.end_time = new Date().toISOString();
+  const finished = session.answers.length >= session.n_cards;
+  if (finished) session.end_time = new Date().toISOString();
 
   await putSession(`${participant_id}.json`, session);
-  return respond(200, { status: "ended", participant_id });
+  return respond(200, { status: finished ? "ended" : "recorded", card_index: session.answers.length - 1 });
 }
 
 async function getProgress(event) {
@@ -115,7 +100,7 @@ async function getSession(participantId) {
     const res = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: `${participantId}.json` }));
     return JSON.parse(await res.Body.transformToString());
   } catch (err) {
-    if (err.name === "NoSuchKey") return null;
+    if (err.name === "NoSuchKey" || err.Code === "NoSuchKey" || err.$metadata?.httpStatusCode === 404) return null;
     throw err;
   }
 }

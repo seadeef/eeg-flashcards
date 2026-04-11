@@ -232,7 +232,6 @@ async function runTest(participantId, cards, startIndex) {
     });
   }
 
-  await apiWithRetry("POST", "/end", { participant_id: participantId });
   renderDone();
 }
 
