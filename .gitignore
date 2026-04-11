@@ -8,8 +8,8 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Session outputs (written by Electron IPC — see electron-main.cjs)
-outputs/
+# Session outputs
+**/outputs/
 
 # Environment and secrets
 .env
