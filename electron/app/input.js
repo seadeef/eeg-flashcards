@@ -35,44 +35,29 @@ export function waitForAnyKey() {
   });
 }
 
-/** Shared rating collector for JOL and grade screens. */
-function collectRating(dataAttr) {
-  const datasetKey = dataAttr.replace("data-", "");
+/** Shared rating collector for JOL and grade screens (keyboard only). */
+function collectRating() {
   return new Promise((resolve) => {
-    function cleanup() {
-      document.removeEventListener("keydown", keyHandler);
-      document.removeEventListener("click", clickHandler);
-    }
-
     function keyHandler(e) {
       const rating = parseInt(e.key, 10);
       if (rating >= 1 && rating <= 4) {
-        cleanup();
+        document.removeEventListener("keydown", keyHandler);
         resolve(rating);
       }
     }
 
-    function clickHandler(e) {
-      const btn = e.target.closest(`[${dataAttr}]`);
-      if (btn) {
-        cleanup();
-        resolve(parseInt(btn.dataset[datasetKey], 10));
-      }
-    }
-
     document.addEventListener("keydown", keyHandler);
-    document.addEventListener("click", clickHandler);
   });
 }
 
 /** Wait for a JOL response (keys 1-4 or button click). Resolves with the rating (1-4). */
 export function collectJol() {
-  return collectRating("data-jol");
+  return collectRating();
 }
 
-/** Wait for a grade response (keys 1-4 or button click). Resolves with the grade (1-4). */
+/** Wait for a grade response (key 1-4). Resolves with the grade (1-4). */
 export function collectGrade() {
-  return collectRating("data-grade");
+  return collectRating();
 }
 
 // --- B key: request pause between trials (see startup screen copy) ---

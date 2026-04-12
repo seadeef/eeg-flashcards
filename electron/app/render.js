@@ -55,19 +55,19 @@ export function renderJol() {
   screen().innerHTML = `
     <span class="prompt">How hard was that to learn?</span>
     <div class="rating-buttons">
-      <div class="rating-option" data-jol="1">
+      <div class="rating-option">
         <span class="rating-number">1</span>
         <span class="rating-label">Very easy</span>
       </div>
-      <div class="rating-option" data-jol="2">
+      <div class="rating-option">
         <span class="rating-number">2</span>
         <span class="rating-label">Somewhat easy</span>
       </div>
-      <div class="rating-option" data-jol="3">
+      <div class="rating-option">
         <span class="rating-number">3</span>
         <span class="rating-label">Somewhat hard</span>
       </div>
-      <div class="rating-option" data-jol="4">
+      <div class="rating-option">
         <span class="rating-number">4</span>
         <span class="rating-label">Very hard</span>
       </div>
@@ -78,19 +78,19 @@ export function renderGrade() {
   screen().innerHTML = `
     <span class="prompt">How hard was it to recall?</span>
     <div class="rating-buttons">
-      <div class="rating-option rating-option-failure" data-grade="1">
+      <div class="rating-option rating-option-failure">
         <span class="rating-number">1</span>
         <span class="rating-label">No recall</span>
       </div>
-      <div class="rating-option" data-grade="2">
+      <div class="rating-option">
         <span class="rating-number">2</span>
         <span class="rating-label">Difficult</span>
       </div>
-      <div class="rating-option" data-grade="3">
+      <div class="rating-option">
         <span class="rating-number">3</span>
         <span class="rating-label">Recalled</span>
       </div>
-      <div class="rating-option" data-grade="4">
+      <div class="rating-option">
         <span class="rating-number">4</span>
         <span class="rating-label">Easy recall</span>
       </div>
@@ -130,5 +130,7 @@ export function renderEnd() {
   screen().innerHTML = `
     <span class="stimulus">Done. Thank you.</span>
     <div class="spacer"></div>
-    <span class="prompt">Please notify the experimenter.</span>`;
+    <span class="prompt">Please notify the experimenter.</span>
+    <div class="spacer"></div>
+    <span class="prompt">Press R to start a new session.</span>`;
 }

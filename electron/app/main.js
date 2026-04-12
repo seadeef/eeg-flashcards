@@ -168,21 +168,24 @@ async function main() {
     }
   }
 
-  const participantId = String(Math.floor(100000 + Math.random() * 900000));
-  const schedule = buildSchedule(cfg.n_trials, cfg.retrieval_lag);
-
   while (true) {
-    renderStartup(participantId);
-    const key = await waitForKeys([" ", "t", "T"]);
-    if (key === "t" || key === "T") {
-      await runTraining(cfg, flashcards, participantId);
-      continue;
-    }
-    break;
-  }
+    const participantId = String(Math.floor(100000 + Math.random() * 900000));
+    const schedule = buildSchedule(cfg.n_trials, cfg.retrieval_lag);
 
-  await runSession(cfg, schedule, flashcards, participantId);
-  renderEnd();
+    while (true) {
+      renderStartup(participantId);
+      const key = await waitForKeys([" ", "t", "T"]);
+      if (key === "t" || key === "T") {
+        await runTraining(cfg, flashcards, participantId);
+        continue;
+      }
+      break;
+    }
+
+    await runSession(cfg, schedule, flashcards, participantId);
+    renderEnd();
+    await waitForKeys(["r", "R"]);
+  }
 }
 
 main();
