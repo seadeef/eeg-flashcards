@@ -21,8 +21,8 @@ const lib = koffi.load(getLibPath());
 const lsl_streaminfo = koffi.pointer("lsl_streaminfo", koffi.opaque());
 const lsl_outlet = koffi.pointer("lsl_outlet", koffi.opaque());
 
-// channel_format_t: cf_string = 6
-const CF_STRING = 6;
+// channel_format_t: cf_string = 3
+const CF_STRING = 3;
 
 // FFI declarations
 const lsl_create_streaminfo = lib.func(
@@ -31,9 +31,8 @@ const lsl_create_streaminfo = lib.func(
 const lsl_create_outlet = lib.func(
   "lsl_outlet lsl_create_outlet(lsl_streaminfo, int, int)"
 );
-// Use lsl_push_sample_strn which takes explicit lengths — avoids koffi const char** marshalling bug
-const lsl_push_sample_strn = lib.func(
-  "void lsl_push_sample_strn(lsl_outlet, const char**, const uint32_t*)"
+const lsl_push_sample_str = lib.func(
+  "void lsl_push_sample_str(lsl_outlet out, const char **data)"
 );
 
 /**
@@ -48,7 +47,7 @@ function createMarkerOutlet(name, sourceId) {
 
   return {
     pushSample(value) {
-      lsl_push_sample_strn(outlet, [value], [Buffer.byteLength(value, "utf8")]);
+      lsl_push_sample_str(outlet, [value]);
     },
   };
 }
